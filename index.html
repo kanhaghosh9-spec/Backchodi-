@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>ELITETOSSLINE — Cricket, Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>ELITE<span class="brand-light">TOSSLINE</span><small>CRICKET • LIVE</small></span></a>
+    <nav><a class="active" href="#live">Live</a><a href="#fixtures">Fixtures</a><a href="#scores">Scores</a></nav>
+    <button class="outline-btn" id="adminOpen">Admin login <span>↗</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> THE GAME, IN REAL TIME</div>
+      <h1>Every over.<br><em>Every moment.</em></h1>
+      <p class="hero-copy">Your home for live cricket, match updates and the moments that matter.</p>
+      <a class="primary-btn" href="#live">Explore live matches <span>↓</span></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-ball">✦</div>
+    </section>
+
+    <section id="live" class="section">
+      <div class="section-head"><div><div class="eyebrow">ON THE FIELD</div><h2>Live centre</h2></div><span class="live-label"><i></i> LIVE NOW</span></div>
+      <div id="liveGrid" class="live-grid"><div class="empty-state">Loading live matches…</div></div>
+    </section>
+
+    <section id="fixtures" class="section fixtures-section">
+      <div class="section-head"><div><div class="eyebrow">WHAT'S NEXT</div><h2>Upcoming fixtures</h2></div><span class="muted">DON'T MISS A BALL</span></div>
+      <div id="fixtureList" class="fixture-list"><div class="empty-state">Loading fixtures…</div></div>
+    </section>
+
+    <section id="scores" class="section scores-section">
+      <div class="section-head"><div><div class="eyebrow">THE NUMBERS</div><h2>Recent results</h2></div></div>
+      <div id="resultGrid" class="result-grid"><div class="empty-state">Loading results…</div></div>
+    </section>
+    <footer><div class="brand small-brand"><span class="brand-mark">E</span><span>ELITE<span class="brand-light">TOSSLINE</span></span></div><p>Independent cricket hub. Streams are provided only by authorized rights holders.</p><span>© <span id="year"></span> ELITETOSSLINE</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="streamModal">
+    <div class="modal stream-modal"><button class="close" data-close="streamModal">×</button><div class="eyebrow">LIVE BROADCAST</div><h2 id="streamTitle">Match stream</h2><div class="video-wrap"><video id="video" controls playsinline></video><div id="videoMessage">Choose a match to load its authorized stream.</div></div><p class="stream-note">If playback does not start, the stream may be offline or may not allow playback on this domain.</p></div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal admin-modal"><button class="close" data-close="adminModal">×</button><div class="eyebrow">SITE MANAGEMENT</div><h2>Admin access</h2>
+      <div id="authPanel"><label>Email<input id="email" type="email" placeholder="admin@example.com"></label><label>Password<input id="password" type="password" placeholder="Your password"></label><button class="primary-btn full" id="loginBtn">Sign in</button><p class="hint">Create your admin user in Supabase first, then grant it admin access using the SQL instructions in README.</p></div>
+      <div id="dashboard" class="hidden">
+        <div class="admin-top"><span id="adminEmail"></span><button class="text-btn" id="logoutBtn">Sign out</button></div>
+        <h3>Add / update match</h3>
+        <form id="matchForm">
+          <input type="hidden" id="matchId">
+          <div class="form-grid"><label>Team A<input id="teamA" required placeholder="Melbourne Stars"></label><label>Team B<input id="teamB" required placeholder="Brisbane Heat"></label></div>
+          <div class="form-grid"><label>Match title<input id="matchTitle" placeholder="Match 08 · BBL"></label><label>Status<select id="status"><option value="upcoming">Upcoming</option><option value="live">Live</option><option value="completed">Completed</option></select></label></div>
+          <div class="form-grid"><label>Date & time<input id="matchTime" type="datetime-local" required></label><label>Venue<input id="venue" placeholder="Melbourne Cricket Ground"></label></div>
+          <label>Score / result<input id="score" placeholder="Stars 162/5 (18.2 ov)"></label>
+          <label>Authorized HLS stream URL (optional)<input id="streamUrl" type="url" placeholder="https://your-authorized-host/live/stream.m3u8"></label>
+          <label>Poster image URL (optional)<input id="poster" type="url" placeholder="https://..."></label>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save match</button><button class="outline-btn" type="button" id="resetForm">Clear</button></div>
+        </form>
+        <h3 class="manage-title">Manage matches</h3><div id="adminMatches" class="admin-matches"></div>
+      </div>
+      <div id="adminMessage" class="admin-message"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body></html>
